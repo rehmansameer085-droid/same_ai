@@ -1,0 +1,16 @@
+SAM AI — موبائل سے APK بنانے کی ہدایات
+
+1) ZIP فائل Extract کریں۔
+2) GitHub میں نئی repository بنائیں۔
+3) GitHub ویب سائٹ کو Chrome میں کھولیں؛ ایپ میں Upload files کا آپشن نہ ملے تو Chrome استعمال کریں۔
+4) repository میں Upload files کھولیں اور Extract کیے ہوئے فولڈر کے اندر کی فائلیں اپلوڈ کریں۔ ZIP خود اپلوڈ نہ کریں۔
+5) `.github/workflows/android.yml` فولڈر بھی اپلوڈ ہونا چاہیے۔ موبائل پر hidden `.github` فولڈر نظر نہ آئے تو Chrome میں Desktop site آن کریں۔
+6) فائلیں اپلوڈ کرنے کے بعد Commit changes کریں۔
+7) GitHub repository میں Actions کھولیں، Build SAM AI Android APK workflow منتخب کریں اور Run workflow دبائیں۔
+8) کامیاب ہونے پر workflow run کھولیں اور `sam-ai-android-apk` artifact ڈاؤن لوڈ کریں۔ Artifact ZIP Extract کرکے `app-release.apk` انسٹال کریں۔
+
+ضروری باتیں:
+- یہ workflow صرف APK بناتا ہے، backend host نہیں کرتا۔
+- APK کے درست کام کرنے کے لیے backend کو HTTPS پر deploy کرنا اور workflow میں YOUR_BACKEND_URL بدلنا ضروری ہے۔
+- API key صرف backend hosting کی secret/environment settings میں رکھیں، GitHub source یا Android app میں نہیں۔
+- API model ID وہی رکھیں جو آپ کے API account میں دستیاب ہو۔ API account اور ممکنہ billing کے لیے والدین/سرپرست کی مدد لیں۔
